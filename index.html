@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FATD-Maker</title>
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #2F3E2E;
+        color: #F5F5DC;
+        padding: 30px;
+    }
+
+    h1 {
+
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        font-size: 22px;
+    }
+
+    h2 {
+        margin-top: 35px;
+        border-bottom: 1px solid #556B2F;
+        padding-bottom: 6px;
+        color: #E6D8A2;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .grupo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        max-width: 900px;
+        margin-top: 12px;
+    }
+
+    label {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    input {
+        width: 100%;
+        padding: 9px;
+        border-radius: 4px;
+        border: 1px solid #556B2F;
+        background: #1F2A1F;
+        color: #F5F5DC;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #A3B18A;
+    }
+
+    button {
+        margin-top: 40px;
+        padding: 14px;
+        font-size: 15px;
+        border: none;
+        border-radius: 4px;
+        background: #556B2F;
+        color: #F5F5DC;
+        cursor: pointer;
+        width: 300px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    button:hover {
+        background: #6B8E23;
+    }
+
+    .rodape {
+        margin-top: 60px;
+        font-size: 11px;
+        opacity: 0.6;
+        text-align: right;
+        max-width: 900px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>FATD-Maker</h1>
+
+<h2>Datas</h2>
+<div class="grupo">
+    <label>Data</label>
+    <input type="date" id="dataDDMESAA">
+</div>
+
+<h2>Processo</h2>
+<div class="grupo">
+    <label>Nº do Processo</label>
+    <input id="Nproc">
+</div>
+
+<h2>Aluno</h2>
+<div class="grupo">
+    <label>Nº do Aluno</label>
+    <input id="N_aluno">
+
+    <label>IDT do Aluno</label>
+    <input id="idt_aluno">
+
+    <label>Nome do Aluno</label>
+    <input id="nome_aluno">
+</div>
+
+<h2>Participante</h2>
+<div class="grupo">
+    <label>Posto / Graduação</label>
+    <input id="posto_grad_part">
+
+    <label>IDT do Participante</label>
+    <input id="idt_part">
+
+    <label>Nome do Participante</label>
+    <input id="nome_part">
+</div>
+
+<h2>Motivo</h2>
+<div class="grupo">
+    <label>Motivo</label>
+    <input id="motivo">
+</div>
+
+<h2>Ocorrido</h2>
+<div class="grupo">
+    <label>Dia</label>
+    <input type=date id="dia2D">
+</div>
+
+<h2>Sargenteante</h2>
+<div class="grupo">
+    <label>Posto / Graduação</label>
+    <input id="posto_grad_sgte">
+
+    <label>Nome</label>
+    <input id="nome_sgte">
+</div>
+
+<h2>Instrutor Chefe</h2>
+<div class="grupo">
+    <label>Posto / Graduação</label>
+    <input id="posto_grad_instr_chef">
+
+    <label>Nome</label>
+    <input id="nome_instr_chef">
+</div>
+
+<button onclick="enviar()">Gerar Documento</button>
+
+<div class="rodape">
+     ASP Patriota (NPOR/25)
+</div>
+
+<script>
+async function enviar() {
+    try {
+        const dados = {
+            
+            dataDDMESAA: document.getElementById("dataDDMESAA").value,
+            Nproc: document.getElementById("Nproc").value,
+            N_aluno: document.getElementById("N_aluno").value,
+            idt_aluno: document.getElementById("idt_aluno").value,
+            nome_aluno: document.getElementById("nome_aluno").value,
+            posto_grad_part: document.getElementById("posto_grad_part").value,
+            idt_part: document.getElementById("idt_part").value,
+            nome_part: document.getElementById("nome_part").value,
+            motivo: document.getElementById("motivo").value,
+            dia2D: document.getElementById("dia2D").value,
+            nome_sgte: document.getElementById("nome_sgte").value,
+            posto_grad_sgte: document.getElementById("posto_grad_sgte").value,
+            nome_instr_chef: document.getElementById("nome_instr_chef").value,
+            posto_grad_instr_chef: document.getElementById("posto_grad_instr_chef").value
+        };
+
+        
+        if (!dados.dataDDMESAA || !dados.dia2D) {
+            alert("Por favor, preencha todas as datas.");
+            return;
+        }
+
+        const sucesso = await pywebview.api.gerar_documento(dados);
+        
+        if (sucesso) {
+            alert("Documento gerado com sucesso!");
+        } else {
+            alert("Erro ao gerar documento. Verifique se o arquivo 'altera.docx' existe ou se o documento final está aberto no Word.");
+        }
+    } catch (error) {
+        console.error(error);
+        alert("Erro de comunicação com o sistema.");
+    }
+}
+</script>
+
+</body>
+</html>
