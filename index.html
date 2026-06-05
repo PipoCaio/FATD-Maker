@@ -1,205 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>FATD-Maker</title>
-
-<style>
-    body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #2F3E2E;
-        color: #F5F5DC;
-        padding: 30px;
-    }
-
-    h1 {
-
-        letter-spacing: 2px;
-        margin-bottom: 25px;
-        font-size: 22px;
-    }
-
-    h2 {
-        margin-top: 35px;
-        border-bottom: 1px solid #556B2F;
-        padding-bottom: 6px;
-        color: #E6D8A2;
-        text-transform: uppercase;
-        font-size: 14px;
-        letter-spacing: 1px;
-    }
-
-    .grupo {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        max-width: 900px;
-        margin-top: 12px;
-    }
-
-    label {
-        font-size: 13px;
-        opacity: 0.9;
-    }
-
-    input {
-        width: 100%;
-        padding: 9px;
-        border-radius: 4px;
-        border: 1px solid #556B2F;
-        background: #1F2A1F;
-        color: #F5F5DC;
-        outline: none;
-    }
-
-    input:focus {
-        border-color: #A3B18A;
-    }
-
-    button {
-        margin-top: 40px;
-        padding: 14px;
-        font-size: 15px;
-        border: none;
-        border-radius: 4px;
-        background: #556B2F;
-        color: #F5F5DC;
-        cursor: pointer;
-        width: 300px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    button:hover {
-        background: #6B8E23;
-    }
-
-    .rodape {
-        margin-top: 60px;
-        font-size: 11px;
-        opacity: 0.6;
-        text-align: right;
-        max-width: 900px;
-    }
-</style>
+    <meta charset="UTF-8">
+    <title>FATD-Maker v2.0</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<h1>FATD-Maker</h1>
+<div class="container">
+    <div class="cabecalho">
+        <h1>FATD-Maker <span style="font-size: 12px; opacity: 0.6; vertical-align: middle;">v2.0</span></h1>
+        <button class="btn-nav" id="btn-mudar-tela" onclick="alternarTela()">➔</button>
+    </div>
 
-<h2>Datas</h2>
-<div class="grupo">
-    <label>Data</label>
-    <input type="date" id="dataDDMESAA">
-</div>
-
-<h2>Processo</h2>
-<div class="grupo">
-    <label>Nº do Processo</label>
-    <input id="Nproc">
-</div>
-
-<h2>Aluno</h2>
-<div class="grupo">
-    <label>Nº do Aluno</label>
-    <input id="N_aluno">
-
-    <label>IDT do Aluno</label>
-    <input id="idt_aluno">
-
-    <label>Nome do Aluno</label>
-    <input id="nome_aluno">
-</div>
-
-<h2>Participante</h2>
-<div class="grupo">
-    <label>Posto / Graduação</label>
-    <input id="posto_grad_part">
-
-    <label>IDT do Participante</label>
-    <input id="idt_part">
-
-    <label>Nome do Participante</label>
-    <input id="nome_part">
-</div>
-
-<h2>Motivo</h2>
-<div class="grupo">
-    <label>Motivo</label>
-    <input id="motivo">
-</div>
-
-<h2>Ocorrido</h2>
-<div class="grupo">
-    <label>Dia</label>
-    <input type=date id="dia2D">
-</div>
-
-<h2>Sargenteante</h2>
-<div class="grupo">
-    <label>Posto / Graduação</label>
-    <input id="posto_grad_sgte">
-
-    <label>Nome</label>
-    <input id="nome_sgte">
-</div>
-
-<h2>Instrutor Chefe</h2>
-<div class="grupo">
-    <label>Posto / Graduação</label>
-    <input id="posto_grad_instr_chef">
-
-    <label>Nome</label>
-    <input id="nome_instr_chef">
-</div>
-
-<button onclick="enviar()">Gerar Documento</button>
-
-<div class="rodape">
-     ASP Patriota (NPOR/25)
-</div>
-
-<script>
-async function enviar() {
-    try {
-        const dados = {
-            
-            dataDDMESAA: document.getElementById("dataDDMESAA").value,
-            Nproc: document.getElementById("Nproc").value,
-            N_aluno: document.getElementById("N_aluno").value,
-            idt_aluno: document.getElementById("idt_aluno").value,
-            nome_aluno: document.getElementById("nome_aluno").value,
-            posto_grad_part: document.getElementById("posto_grad_part").value,
-            idt_part: document.getElementById("idt_part").value,
-            nome_part: document.getElementById("nome_part").value,
-            motivo: document.getElementById("motivo").value,
-            dia2D: document.getElementById("dia2D").value,
-            nome_sgte: document.getElementById("nome_sgte").value,
-            posto_grad_sgte: document.getElementById("posto_grad_sgte").value,
-            nome_instr_chef: document.getElementById("nome_instr_chef").value,
-            posto_grad_instr_chef: document.getElementById("posto_grad_instr_chef").value
-        };
-
+    <div id="tela-principal">
         
-        if (!dados.dataDDMESAA || !dados.dia2D) {
-            alert("Por favor, preencha todas as datas.");
-            return;
-        }
+        <div class="card">
+            <h2>Processo</h2>
+            <div class="grupo-grid grid-2">
+                <div class="campo"><label>Data Geral</label><input type="date" id="dataDDMESAA"></div>
+                <div class="campo"><label>Nº do Processo</label><input id="Nproc" placeholder="Ex: 01"></div>
+            </div>
+        </div>
 
-        const sucesso = await pywebview.api.gerar_documento(dados);
-        
-        if (sucesso) {
-            alert("Documento gerado com sucesso!");
-        } else {
-            alert("Erro ao gerar documento. Verifique se o arquivo 'altera.docx' existe ou se o documento final está aberto no Word.");
-        }
-    } catch (error) {
-        console.error(error);
-        alert("Erro de comunicação com o sistema.");
-    }
-}
-</script>
+        <div class="card">
+            <h2>Dados do Aluno</h2>
+            <div class="grupo-grid grid-aluno">
+                <div class="campo"><label>Nº Aluno</label><input id="N_aluno" placeholder="Ex: 03"></div>
+                <div class="campo"><label>IDT do Aluno</label><input id="idt_aluno" placeholder="Ex: 021.XXX.XXX-X"></div>
+                <div class="campo"><label>Nome do Aluno</label><input id="nome_aluno" placeholder="Nome completo do aluno"></div>
+            </div>
+        </div>
 
+        <div class="card">
+            <h2>Participante</h2>
+            <div class="grupo-grid grid-part">
+                <div class="campo"><label>Posto / Graduação</label><input id="posto_grad_part" placeholder="Ex: Asp Patriota"></div>
+                <div class="campo"><label>IDT do Participante</label><input id="idt_part" placeholder="Ex: 011.XXX.XXX-X"></div>
+                <div class="campo"><label>Nome do Participante</label><input id="nome_part" placeholder="Nome completo do participante"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Fato e Ocorrência</h2>
+            <div class="grupo-grid grid-2">
+                <div class="campo" style="grid-column: span 2;"><label>Motivo / Descrição Sumária</label><input id="motivo" placeholder="Digite o motivo da abertura do formulário"></div>
+                <div class="campo"><label>Data do Ocorrido</label><input type="date" id="dia2D"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Sargenteante</h2>
+            <div class="grupo-grid grid-autoridade">
+                <div class="campo"><label>Posto / Graduação</label><input id="posto_grad_sgte" placeholder="Ex: 1º Sgt"></div>
+                <div class="campo"><label>Nome Completo</label><input id="nome_sgte" placeholder="Nome do Sargenteante"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Instrutor Chefe</h2>
+            <div class="grupo-grid grid-autoridade">
+                <div class="campo"><label>Posto / Graduação</label><input id="posto_grad_instr_chef" placeholder="Ex: Maj"></div>
+                <div class="campo"><label>Nome Completo</label><input id="nome_instr_chef" placeholder="Nome do Instrutor Chefe"></div>
+            </div>
+        </div>
+
+        <button class="btn-gerar" id="btn-gerar-doc" onclick="enviar()">Gerar Documento</button>
+    </div>
+
+    <div id="tela-banco">
+        <div class="card">
+            <h2>Adicionar Militar au Banco Local</h2>
+            <div class="grupo-grid grid-banco-add">
+                <div class="campo"><label>P/G</label><input id="add_pg" placeholder="Ex: Al"></div>
+                <div class="campo"><label>Nº</label><input id="add_num" placeholder="Ex: 102"></div>
+                <div class="campo"><label>Nome</label><input id="add_nome" placeholder="Nome Completo"></div>
+                <div class="campo"><label>IDT</label><input id="add_idt" placeholder="Identidade"></div>
+                <button class="btn-pequeno" onclick="adicionarAoBanco()">Salvar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Militares Cadastrados</h2>
+            <div class="busca-container" style="margin-bottom: 15px;">
+                <input type="text" id="busca-militar" placeholder="🔍 Pesquisar por Nome ou Número em tempo real..." oninput="filtrarTabela()">
+            </div>
+            <table class="tabela-bd">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">P/G</th>
+                        <th style="width: 12%;">Nº</th>
+                        <th>Nome</th>
+                        <th style="width: 25%;">IDT</th>
+                        <th style="width: 10%; text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-tabela"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="rodape">ASP Patriota (NPOR/25)</div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="main.js"></script>
 </body>
 </html>

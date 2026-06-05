@@ -1,38 +1,34 @@
-# 🛡️ FATD-Maker
+# FATD-Maker (v2.0)
 
-O **FATD-Maker** é um editor desenvolvido para simplificar e automatizar ao máximo o processo de preenchimento do Formulario de Apuração de Transgressões Disciplinares. 
+O **FATD-Maker** é uma aplicação desktop híbrida desenvolvida para automatizar e padronizar a geração de formulários do Fato de Conseqüência Administrativa Direta (FATD), otimizando rotinas administrativas com foco em integridade de dados e excelente experiência de usuário (UX).
 
-O objetivo principal do sistema é reduzir o tempo gasto com burocracia, minimizar erros de preenchimento manual e padronizar a geração de documentos oficiais, utilizando uma interface amigável e um sistema de substituição automática em templates do Word.
+---
 
-## 🚀 Funcionalidades
-* Interface desktop moderna em HTML/CSS/JS integrada com Python.
-* Geração automática de arquivos `.docx` baseados em um documento padrão.
-* Preenchimento automático de datas formatadas e dados do processo.
-* Tema visual focado no padrão militar (Verde-oliva).
+## Funcionalidades Principais (v2.0)
+- **Barra de Pesquisa Dinâmica:** Filtragem em tempo real de militares cadastrados usando programação funcional (`.filter()`).
+- **Arquitetura Tolerante a Falhas:** Sistema robusto de captura de exceções com persistência de diagnósticos em `fatd_maker.log`.
+- **UX/UI Moderna:** Notificações flutuantes personalizadas (Toasts) substituindo alertas nativos do navegador.
+- **Armazenamento Seguro:** Persistência local de dados (`localStorage`) isolada em diretório oculto do sistema (`AppData`).
 
-## 🛠️ Tecnologias Utilizadas
-* **Python 3** (Lógica principal e manipulação de arquivos)
-* **Pywebview** (Criação da interface desktop)
-* **Python-docx** (Leitura e edição do template Word)
-* **HTML5 / CSS3 / JavaScript** (Estrutura e interatividade do formulário)
+---
 
-## ⚙️ Como executar o projeto
+## Tecnologias Utilizadas
+- **Back-end:** Python 3, Pywebview, Docxtpl (Mapeamento de templates `.docx`)
+- **Front-end:** HTML5, CSS3 (Variáveis nativas e animações fluidas), JavaScript Vanilla (ES6+)
+- **Testes de Software:** Pytest (Garantia de integridade da API)
 
-### Pré-requisitos
-Para rodar o código-fonte, você precisará do Python instalado na sua máquina e do documento base chamado `altera.docx` na mesma pasta do projeto.
+---
 
-1. Clone este repositório:
-`git clone https://github.com/PipoCaio/FATD-Maker.git`
+## Como Rodar os Testes Automatizados
 
-2. Acesse a pasta do projeto no terminal:
-`cd FATD-Maker`
+Este projeto foi construído seguindo boas práticas de engenharia de software, contando com testes automatizados para validar o motor de renderização de documentos.
 
-3. Instale as bibliotecas necessárias:
-`pip install pywebview python-docx`
+1. Instale o Pytest:
+   ```bash
+   pip install pytest
+   ```
+2. Execute a suíte de testes na pasta raiz do projeto:
+    ```bash
+    pytest
+    ```
 
-4. Execute o aplicativo:
-`python FATD_Maker.py`
-
-## 👨‍💻 Autor
-Criado por **ASP Patriota (NPOR/25)** - Caio.
-Você me encontra no [GitHub](https://github.com/PipoCaio).

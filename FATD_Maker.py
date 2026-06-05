@@ -1,7 +1,8 @@
 import webview
-from docx import Document
+from docxtpl import DocxTemplate
 import os
 import sys
+import logging
 from datetime import datetime
 
 if getattr(sys, 'frozen', False):
@@ -9,66 +10,28 @@ if getattr(sys, 'frozen', False):
 else:
     base_path = os.path.dirname(__file__)
 
-
-def substituir_no_documento(doc, antigo, novo):
-    def processar_paragrafo(paragrafo):
-        texto = "".join(run.text for run in paragrafo.runs)
-        if antigo not in texto:
-            return 0
-
-        pos = texto.find(antigo)
-        fim = pos + len(antigo)
-        cursor = 0
-
-        for run in paragrafo.runs:
-            prox = cursor + len(run.text)
-
-            if prox <= pos or cursor >= fim:
-                cursor = prox
-                continue
-
-            ini = max(0, pos - cursor)
-            fim_local = min(len(run.text), fim - cursor)
-
-            run.text = (
-                run.text[:ini] +
-                (novo if cursor <= pos < prox else "") +
-                run.text[fim_local:]
-            )
-
-            cursor = prox
-
-        return 1
-
-    total = 0
-
-    for p in doc.paragraphs:
-        total += processar_paragrafo(p)
-
-    for tabela in doc.tables:
-        for linha in tabela.rows:
-            for celula in linha.cells:
-                for p in celula.paragraphs:
-                    total += processar_paragrafo(p)
-
-    return total
-
-
+logging.basicConfig(
+    filename='fatd_maker.log',
+    level=logging.ERROR,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    encoding='utf-8'
+)
 class Api:
 
     def gerar_documento(self, dados):
         try:
-            doc = Document(os.path.join(base_path, "altera.docx"))
+            doc = DocxTemplate(os.path.join(base_path, "alteradasso.docx"))
             
-
             dt1 = datetime.strptime(dados["dataDDMESAA"], "%Y-%m-%d")
             meses_curtos = ["JAN", "FEV", "MAR", "ABR", "MAIO", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
             data_formatada = dt1.strftime(f"%d {meses_curtos[dt1.month-1]} %y")
+            
             dt2 = datetime.strptime(dados["dia2D"], "%Y-%m-%d")
             meses_longos = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", 
                             "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
-            substituicoes = {
+    
+            contexto = {
                 "ano4D": dt1.strftime("%Y"),            
                 "dataDDMESAA": data_formatada,
                 "Nproc": dados["Nproc"],
@@ -91,9 +54,7 @@ class Api:
                 "nome_instr_chef": dados["nome_instr_chef"],
                 "posto_grad_instr_chef": dados["posto_grad_instr_chef"],
             }
-
-            for chave, valor in substituicoes.items():
-                substituir_no_documento(doc, chave, str(valor))
+            doc.render(contexto)
 
             saida_dir = os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.getcwd()
             caminho = os.path.join(saida_dir, f"{dados['Nproc']}proc.docx")
@@ -111,15 +72,27 @@ class Api:
 
 if __name__ == "__main__":
     api = Api()
-    
+
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+        
     html_path = os.path.join(base_path, "index.html")
+
+    appdata_path = os.getenv('APPDATA')
+    pasta_dados_oculta = os.path.join(appdata_path, "FATD_Maker_Data")
+    
+    if not os.path.exists(pasta_dados_oculta):
+        os.makedirs(pasta_dados_oculta)
 
     webview.create_window(
         title="FATD-Maker",
-        url= html_path,
+        url=html_path,
         js_api=api,
         width=1000,
-        height=800
+        height=800,
+        min_size=(750, 600) 
     )
 
-    webview.start()
+    webview.start(private_mode=False, storage_path=pasta_dados_oculta)
